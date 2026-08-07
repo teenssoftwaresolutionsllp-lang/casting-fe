@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================
+   CSS CONSTANTS & PALETTE
+   ========================================== */
+:root {
+  --primary-gradient: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+  --accent: #FB923C; 
+  --success: #10B981;
+  --error: #EF4444;
+  --warning: #F59E0B;
+  
+  /* Light Mode Defaults */
+  --bg-color: #FFFFFF;
+  --dark-bg: #F3F4F6;
+  --card-bg: #FFFFFF;
+  --text-color: #1F2937;
+  --text-muted: #6B7280;
+  --border-color: #E5E7EB;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  --nav-bg: #FFFFFF;
+  --input-bg: #F9FAFB;
+}
+
+/* Dark Mode Theme */
+[data-theme="dark"] {
+  --bg-color: #111827;
+  --dark-bg: #030712;
+  --card-bg: #1F2937;
+  --text-color: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --border-color: #374151;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  --nav-bg: #111827;
+  --input-bg: #374151;
+}
+
+/* ==========================================
+   GLOBAL STYLE & RESET
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Webkit scrollbar for sleek scroll experience */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.4);
+}
+
+/* Wizard Progress Track */
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary-gradient);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* Tinder style wizard card styling */
+.wizard-card {
+  background-color: var(--card-bg);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: cardSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Double-tap heart animation for Instagram Video Card */
+@keyframes heartPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.9;
+  }
+  85% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Instagram-style reels layout styling */
+.reels-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: calc(100vh - 60px); /* Height minus header */
+  scrollbar-width: none;
+}
+.reels-container::-webkit-scrollbar {
+  display: none;
+}
+.reel-item {
+  scroll-snap-align: start;
+  height: calc(100vh - 60px);
+}
