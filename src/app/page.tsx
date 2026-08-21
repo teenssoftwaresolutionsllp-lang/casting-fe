@@ -26,6 +26,7 @@ import OtherProfileView from "@/components/views/OtherProfileView";
 import EditProfileView from "@/components/views/EditProfileView";
 import SettingsView from "@/components/views/SettingsView";
 import PostAuditionView from "@/components/views/PostAuditionView";
+import { useRouter } from "next/navigation";
 
 
 export default function Home() {
@@ -34,6 +35,8 @@ export default function Home() {
     isLoggedIn,
     markAllNotificationsRead
   } = useAppContext();
+
+  const router = useRouter();
 
   // Layout & Navigation State
   const [view, setView] = useState("splash"); 
@@ -46,10 +49,31 @@ export default function Home() {
 
   // Sync state once context hydrates
   useEffect(() => {
-    if (isHydrated && isLoggedIn) {
-      setView("home");
+    console.log("Hydration Sync Run - isHydrated:", isHydrated, "isLoggedIn:", isLoggedIn, "currentView:", view);
+    if (isHydrated) {
+      const lastView = localStorage.getItem("last_casting_view");
+      console.log("Retrieved lastView from localStorage:", lastView);
+      if (lastView) {
+        if (view !== lastView) {
+          console.log("Restoring view to:", lastView);
+          setView(lastView);
+        } else {
+          console.log("View is already restored, removing last_casting_view");
+          localStorage.removeItem("last_casting_view");
+        }
+      } else if (view === "splash") {
+        if (isLoggedIn) {
+          console.log("No lastView found, view is splash, resetting to: home");
+          setView("home");
+        } else {
+          console.log("No lastView found, view is splash, resetting to: splash");
+          setView("splash");
+        }
+      } else {
+        console.log("No lastView found, view is already active:", view);
+      }
     }
-  }, [isHydrated, isLoggedIn]);
+  }, [isHydrated, isLoggedIn, view]);
 
   // Handle Mark read of notifications when view changes
   useEffect(() => {
@@ -85,12 +109,32 @@ export default function Home() {
               <SplashView 
                 onSignUp={() => setView("roleSelect")} 
                 onLogIn={() => setView("login")} 
+                onViewPrivacy={() => { 
+                  console.log("Navigating from splash to privacy, saving last view: splash");
+                  localStorage.setItem("last_casting_view", "splash"); 
+                  router.push("/privacy"); 
+                }}
+                onViewTerms={() => { 
+                  console.log("Navigating from splash to terms, saving last view: splash");
+                  localStorage.setItem("last_casting_view", "splash"); 
+                  router.push("/terms"); 
+                }}
               />
             )}
             {view === "login" && (
               <LoginView 
                 onSuccess={() => setView("home")} 
                 onSignUpClick={() => setView("roleSelect")} 
+                onViewPrivacy={() => { 
+                  console.log("Navigating from login to privacy, saving last view: login");
+                  localStorage.setItem("last_casting_view", "login"); 
+                  router.push("/privacy"); 
+                }}
+                onViewTerms={() => { 
+                  console.log("Navigating from login to terms, saving last view: login");
+                  localStorage.setItem("last_casting_view", "login"); 
+                  router.push("/terms"); 
+                }}
               />
             )}
             {view === "roleSelect" && (
@@ -110,6 +154,8 @@ export default function Home() {
               <RegArtistView 
                 onBackClick={() => setView("roleSelect")} 
                 onSuccess={() => setView("home")} 
+                onViewPrivacy={() => window.open("/privacy", "_blank")}
+                onViewTerms={() => window.open("/terms", "_blank")}
               />
             )}
           </>
@@ -197,6 +243,16 @@ export default function Home() {
                 onMyApplicationsClick={() => setView("myApplications")}
                 onNotificationsClick={() => setView("notifications")}
                 onLogoutSuccess={() => setView("splash")} 
+                onPrivacyClick={() => { 
+                  console.log("Navigating from settings to privacy, saving last view: settings");
+                  localStorage.setItem("last_casting_view", "settings"); 
+                  router.push("/privacy"); 
+                }}
+                onTermsClick={() => { 
+                  console.log("Navigating from settings to terms, saving last view: settings");
+                  localStorage.setItem("last_casting_view", "settings"); 
+                  router.push("/terms"); 
+                }}
               />
             )}
           </>

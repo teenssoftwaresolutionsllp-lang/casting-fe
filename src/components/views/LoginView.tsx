@@ -6,9 +6,11 @@ import { useAppContext } from "@/context/AppContext";
 interface LoginViewProps {
   onSuccess: () => void;
   onSignUpClick: () => void;
+  onViewPrivacy: () => void;
+  onViewTerms: () => void;
 }
 
-export default function LoginView({ onSuccess, onSignUpClick }: LoginViewProps) {
+export default function LoginView({ onSuccess, onSignUpClick, onViewPrivacy, onViewTerms }: LoginViewProps) {
   const { login } = useAppContext();
   const [loginIdentifier, setLoginIdentifier] = useState("creator@stage.io");
   const [loginPassword, setLoginPassword] = useState("password123");
@@ -25,8 +27,10 @@ export default function LoginView({ onSuccess, onSignUpClick }: LoginViewProps) 
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center min-h-screen px-4 bg-appBg">
-      <div className="max-w-[400px] w-full bg-appCardBg border border-appBorder rounded-3xl p-8 shadow-app space-y-6 animate-fadeIn">
+    <div className="flex-1 flex flex-col justify-between items-center min-h-screen px-4 py-8 bg-appBg">
+      {/* Top spacer to center card */}
+      <div className="flex-1 flex items-center justify-center w-full">
+        <div className="max-w-[400px] w-full bg-appCardBg border border-appBorder rounded-3xl p-8 shadow-app space-y-6 animate-fadeIn">
         <div className="text-center space-y-1">
           <span className="text-4xl select-none">🎭</span>
           <h2 className="text-xl font-bold text-appText">Welcome Back</h2>
@@ -111,6 +115,17 @@ export default function LoginView({ onSuccess, onSignUpClick }: LoginViewProps) 
           </button>
         </div>
       </div>
+    </div>
+
+      {/* Footer */}
+      <footer className="w-full text-center text-[10px] text-appTextMuted pt-6 border-t border-appBorder/10 select-none">
+        <div className="flex justify-center gap-3.5 flex-wrap">
+          <button onClick={onViewPrivacy} className="hover:underline hover:text-appText transition-colors">Privacy Policy</button>
+          <span>•</span>
+          <button onClick={onViewTerms} className="hover:underline hover:text-appText transition-colors">Terms & Conditions</button>
+        </div>
+        <p className="mt-2.5">© 2026 Talent Casting. All rights reserved.</p>
+      </footer>
     </div>
   );
 }

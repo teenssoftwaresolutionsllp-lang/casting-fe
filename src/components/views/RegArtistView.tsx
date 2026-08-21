@@ -6,6 +6,8 @@ import { useAppContext } from "@/context/AppContext";
 interface RegArtistViewProps {
   onBackClick: () => void;
   onSuccess: () => void;
+  onViewPrivacy?: () => void;
+  onViewTerms?: () => void;
 }
 
 interface ArtistQuestion {
@@ -55,7 +57,7 @@ const ARTIST_QUESTIONS: ArtistQuestion[] = [
   { id: "art_accept_privacy", step: 5, stepTitle: "Review & Submit", label: "Accept Privacy Policy", type: "radio", options: ["I accept"], required: true }
 ];
 
-export default function RegArtistView({ onBackClick, onSuccess }: RegArtistViewProps) {
+export default function RegArtistView({ onBackClick, onSuccess, onViewPrivacy, onViewTerms }: RegArtistViewProps) {
   const { ownProfile, setOwnProfile, login } = useAppContext();
   const [wizardArtStep, setWizardArtStep] = useState(1);
   const [wizardArtAnswers, setWizardArtAnswers] = useState<Record<string, any>>({});
@@ -116,7 +118,33 @@ export default function RegArtistView({ onBackClick, onSuccess }: RegArtistViewP
               const existing = wizardArtAnswers[q.id];
               return (
                 <div key={q.id} className="space-y-1.5">
-                  <label className="text-xs font-bold text-appText">{q.label}{q.required ? ' *' : ''}</label>
+                  <label className="text-xs font-bold text-appText">
+                    {q.id === "art_accept_tc" ? (
+                      <>
+                        Accept{" "}
+                        <button
+                          type="button"
+                          onClick={onViewTerms}
+                          className="text-violet-500 hover:underline font-bold focus:outline-none"
+                        >
+                          Terms & Conditions
+                        </button>
+                      </>
+                    ) : q.id === "art_accept_privacy" ? (
+                      <>
+                        Accept{" "}
+                        <button
+                          type="button"
+                          onClick={onViewPrivacy}
+                          className="text-violet-500 hover:underline font-bold focus:outline-none"
+                        >
+                          Privacy Policy
+                        </button>
+                      </>
+                    ) : (
+                      <>{q.label}{q.required ? ' *' : ''}</>
+                    )}
+                  </label>
                   
                   {/* Text, Tel, Email, URL, Date inputs */}
                   {(q.type === "text" || q.type === "tel" || q.type === "email" || q.type === "url" || q.type === "date") && (

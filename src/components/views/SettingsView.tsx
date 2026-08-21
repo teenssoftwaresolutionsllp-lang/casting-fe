@@ -8,13 +8,17 @@ interface SettingsViewProps {
   onMyApplicationsClick: () => void;
   onNotificationsClick: () => void;
   onLogoutSuccess: () => void;
+  onPrivacyClick: () => void;
+  onTermsClick: () => void;
 }
 
 export default function SettingsView({
   onBackClick,
   onMyApplicationsClick,
   onNotificationsClick,
-  onLogoutSuccess
+  onLogoutSuccess,
+  onPrivacyClick,
+  onTermsClick
 }: SettingsViewProps) {
   const { theme, setTheme, logout } = useAppContext();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -86,6 +90,26 @@ export default function SettingsView({
           className="w-full flex justify-between items-center px-5 py-4 hover:bg-appInputBg text-left cursor-pointer transition-colors"
         >
           <span className="text-xs font-bold text-appText">Notifications</span>
+          <span className="text-xs text-appTextMuted font-bold">›</span>
+        </button>
+
+        {/* Terms of Service Item */}
+        <button 
+          type="button"
+          onClick={onTermsClick}
+          className="w-full flex justify-between items-center px-5 py-4 hover:bg-appInputBg text-left cursor-pointer transition-colors"
+        >
+          <span className="text-xs font-bold text-appText">Terms of Service</span>
+          <span className="text-xs text-appTextMuted font-bold">›</span>
+        </button>
+
+        {/* Privacy Policy Item */}
+        <button 
+          type="button"
+          onClick={onPrivacyClick}
+          className="w-full flex justify-between items-center px-5 py-4 hover:bg-appInputBg text-left cursor-pointer transition-colors"
+        >
+          <span className="text-xs font-bold text-appText">Privacy Policy</span>
           <span className="text-xs text-appTextMuted font-bold">›</span>
         </button>
 
