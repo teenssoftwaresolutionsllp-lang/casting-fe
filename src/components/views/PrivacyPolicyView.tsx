@@ -160,7 +160,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
           <div className="bg-appInputBg border border-appBorder rounded-2xl p-4 space-y-1.5 text-xs">
             <p><strong>App:</strong> AICC – All India Casting Club</p>
             <p><strong>Developer / Legal Entity:</strong> Teens Software Solutions</p>
-            <p><strong>Email:</strong> teenssoftwaresoltionsllp@gmail.com</p>
+            <p><strong>Email:</strong> privacy@talentcasting.io</p>
             <p><strong>Address:</strong> Teens Software Solutions, Hyderabad, Telangana, India</p>
             <p><strong>Response Time:</strong> Typically within 48 business hours.</p>
           </div>
