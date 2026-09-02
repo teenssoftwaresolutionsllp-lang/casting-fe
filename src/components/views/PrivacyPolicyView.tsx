@@ -21,17 +21,20 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
     {
       id: "introduction",
       title: "Introduction",
-      keywords: ["platform", "casting", "welcome", "agreement", "talent"],
+      keywords: ["platform", "casting", "welcome", "agreement", "talent", "aicc", "developer", "entity"],
       content: (
         <div className="space-y-4 text-xs md:text-sm leading-relaxed text-appText">
           <p>
-            Welcome to <strong>Talent Casting</strong> (the &quot;Platform&quot;). We respect your privacy and are committed to protecting your personal data.
+            This Privacy Policy applies to the mobile and web application <strong>AICC – All India Casting Club</strong> (the &quot;App&quot; or the &quot;Platform&quot;), developed and operated by <strong>Teens Software Solutions</strong>, based in Hyderabad, Telangana, India (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;, or the &quot;Company&quot;).
           </p>
           <p>
-            This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our web application to build your profile, showcase video self-tapes, search for castings, and apply to live auditions.
+            AICC is a casting network that allows casting directors to browse artist profiles and post auditions, and allows performers to register, build a profile, and apply to those auditions.
           </p>
           <p>
-            By accessing or using our Platform, you consent to the collection, transfer, storage, disclosure, and use of your information as described in this Privacy Policy.
+            We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how Teens Software Solutions collects, uses, discloses, and safeguards your information when you use the AICC app to build your profile, showcase video self-tapes, search for castings, and apply to live auditions.
+          </p>
+          <p>
+            By accessing or using AICC, you consent to the collection, transfer, storage, disclosure, and use of your information as described in this Privacy Policy.
           </p>
         </div>
       ),
@@ -43,7 +46,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
       content: (
         <div className="space-y-4 text-xs md:text-sm leading-relaxed text-appText">
           <p>
-            To facilitate casting connections, we collect information that helps casting directors assess your suitability for roles. This includes:
+            To facilitate casting connections on AICC, Teens Software Solutions collects information that helps casting directors assess your suitability for roles. This includes:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
@@ -71,9 +74,9 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
       keywords: ["use", "matching", "auditions", "recommendations", "improve", "notify"],
       content: (
         <div className="space-y-4 text-xs md:text-sm leading-relaxed text-appText">
-          <p>We use the collected information for various purposes, including:</p>
+          <p>Teens Software Solutions uses the collected information for various purposes, including:</p>
           <ul className="list-disc pl-5 space-y-2">
-            <li>To set up, manage, and verify your talent profile.</li>
+            <li>To set up, manage, and verify your talent profile on AICC.</li>
             <li>To match your profile parameters (e.g., category, physical characteristics) with audition requirements.</li>
             <li>To showcase your uploaded portfolio and videos to verified casting directors.</li>
             <li>To process your audition applications and deliver callback notifications.</li>
@@ -90,7 +93,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
       content: (
         <div className="space-y-4 text-xs md:text-sm leading-relaxed text-appText">
           <p>
-            As a casting-focused network, sharing certain parts of your information is fundamental to the platform&apos;s utility:
+            As a casting-focused network, sharing certain parts of your information is fundamental to AICC&apos;s utility:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
@@ -104,7 +107,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
             </li>
           </ul>
           <p className="font-bold text-violet-500">
-            Note: We do NOT sell your physical specifications, video files, or contact details to third-party advertisers.
+            Note: Teens Software Solutions does NOT sell your physical specifications, video files, or contact details to third-party advertisers.
           </p>
         </div>
       ),
@@ -121,7 +124,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
               <strong>Access & Edit:</strong> You can review and update your profile parameters, physical specifications, and media items at any time through the <em>Edit Profile</em> view.
             </li>
             <li>
-              <strong>Account Deletion:</strong> You can delete your account by contacting support. Upon account deletion, your video files, physical specifications, and profile details will be permanently removed from our active databases.
+              <strong>Account Deletion:</strong> You can delete your account by contacting support at the email below. Upon account deletion, your video files, physical specifications, and profile details will be permanently removed from our active databases.
             </li>
             <li>
               <strong>Notifications:</strong> You can toggle push and email alerts on or off via the <em>Settings</em> dashboard.
@@ -137,7 +140,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
       content: (
         <div className="space-y-4 text-xs md:text-sm leading-relaxed text-appText">
           <p>
-            We implement industry-standard administrative, technical, and physical security measures to protect your video tapes and physical specs.
+            Teens Software Solutions implements industry-standard administrative, technical, and physical security measures to protect your video tapes and physical specs.
           </p>
           <p>
             Your information is stored as long as your account remains active. We may retain certain anonymized application statistics for historical record-keeping and audit validation.
@@ -148,15 +151,17 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
     {
       id: "contact",
       title: "6. Contact Us",
-      keywords: ["contact", "support", "email", "questions", "legal"],
+      keywords: ["contact", "support", "email", "questions", "legal", "developer", "entity"],
       content: (
         <div className="space-y-4 text-xs md:text-sm leading-relaxed text-appText">
           <p>
-            If you have any questions, concerns, or requests regarding this Privacy Policy, please feel free to reach out to our privacy team:
+            AICC – All India Casting Club is developed and published by <strong>Teens Software Solutions</strong>. If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out to our privacy team:
           </p>
           <div className="bg-appInputBg border border-appBorder rounded-2xl p-4 space-y-1.5 text-xs">
-            <p><strong>Email:</strong> privacy@talentcasting.io</p>
-            <p><strong>Address:</strong> Casting Tech Hub, 5th Floor, Bandra West, Mumbai, MH, India</p>
+            <p><strong>App:</strong> AICC – All India Casting Club</p>
+            <p><strong>Developer / Legal Entity:</strong> Teens Software Solutions</p>
+            <p><strong>Email:</strong> teenssoftwaresoltionsllp@gmail.com</p>
+            <p><strong>Address:</strong> Teens Software Solutions, Hyderabad, Telangana, India</p>
             <p><strong>Response Time:</strong> Typically within 48 business hours.</p>
           </div>
         </div>
@@ -221,7 +226,7 @@ export default function PrivacyPolicyView({ onBackClick }: PrivacyPolicyViewProp
 
       {/* Intro Text */}
       <p className="text-xs text-appTextMuted">
-        This document outlines our commitment to handling your personal portfolios, casting videos, and physical specifications transparently. Use the search or navigation tabs to find details.
+        This document outlines how AICC – All India Casting Club, developed by Teens Software Solutions, handles your personal portfolios, casting videos, and physical specifications transparently. Use the search or navigation tabs to find details.
       </p>
 
       {/* Search Bar */}
